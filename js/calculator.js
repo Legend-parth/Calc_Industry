@@ -325,10 +325,13 @@
             const totalLabourCost = sr.majuri * qty;
             const totalProductionCost = sr.padtar * qty;
             const totalProfit = sr.profitAmount * qty;
-            const totalOrderValue = sr.finalSellingPrice * qty;
+            // Use the exact 2-decimal rounded unit selling price displayed on invoices/quotations
+            const roundedUnitPrice = parseFloat((sr.finalSellingPrice || 0).toFixed(2));
+            const totalOrderValue = roundedUnitPrice * qty;
 
             return {
                 quantity: qty,
+                roundedUnitPrice: roundedUnitPrice,
                 totalRawMaterialKg: totalRawMaterialKg,
                 totalFinishedWeightKg: totalFinishedWeightKg,
                 totalScrapKg: totalScrapKg,
